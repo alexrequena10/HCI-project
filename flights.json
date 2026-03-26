@@ -1,0 +1,24 @@
+[
+    {
+        "flightNumber": "NK 1234",
+        "airline": "Spirit Airlines",
+        "departureTime": "6:00 AM",
+        "arrivalTime": "2:15 PM",
+        "duration": "5h 15m",
+        "stops": 0,
+        "baseFare": 159,
+        "taxes": 28,
+        "fees": 12
+    },
+    {
+        "flightNumber": "NK 2567",
+        "airline": "Spirit Airlines",
+        "departureTime": "9:30 AM",
+        "arrivalTime": "5:45 PM",
+        "duration": "5h 15m",
+        "stops": 0,
+        "baseFare": 179,
+        "taxes": 28,
+        "fees": 12
+    }
+]

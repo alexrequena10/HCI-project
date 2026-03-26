@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spirit Booking Redesign</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Spirit Booking Redesign</h1>
+        <p>Flight Results</p>
+    </header>
+
+    <main>
+        {% for flight in flights %}
+        <div class="flight-card">
+            <h2>{{ flight.airline }} - {{ flight.flightNumber }}</h2>
+            <p>Departure: {{ flight.departureTime }}</p>
+            <p>Arrival: {{ flight.arrivalTime }}</p>
+            <p>Duration: {{ flight.duration }}</p>
+            <p>Stops: {{ flight.stops }}</p>
+            <p>Total Price: ${{ flight.baseFare + flight.taxes + flight.fees }}</p>
+        </div>
+        {% endfor %}
+    </main>
+</body>
+</html>
