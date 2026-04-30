@@ -14,24 +14,31 @@ The application allows users to:
 ---
 
 ## Project Structure
-spirit-booking-redesign/
-│
-├── app.py # Main Flask application
-├── templates/ # HTML templates (Jinja2)
-│ ├── booking.html
-│ ├── compare.html
-│ ├── cart.html
-│ ├── login.html
-│ ├── profile.html
-│ ├── trips.html
-│
-├── static/
-│ ├── css/
-│ │ └── style.css # Main styling file
-│
-├── data/ # (if used) flight data source
-├── README.md
 
+This project is organized using a standard Flask layout:
+
+- **app.py**  
+  The main backend file.  
+  It handles all routes (pages), processes user input, applies filters/sorting, and manages session data (login, cart, etc.).
+
+- **templates/**  
+  Contains all HTML files rendered by Flask using Jinja2:
+  - `booking.html` – main flight search and selection page  
+  - `compare.html` – shows selected flights side-by-side  
+  - `cart.html` – displays the selected flight before checkout  
+  - `login.html` – user sign-in / sign-up page  
+  - `profile.html` – shows user info and recent activity  
+  - `trips.html` – placeholder for booked trips  
+
+- **static/**  
+  Holds static assets like CSS and images:
+  - `css/style.css` – main stylesheet for the entire UI  
+
+- **data/** (optional)  
+  Used to store mock flight data if applicable.
+
+- **README.md**  
+  Project documentation with setup instructions and explanations.
 
 ---
 
@@ -83,20 +90,19 @@ Make sure Python 3 is installed.
 ```bash
 pip install flask
 
-### 3. Run the application
+3. Run the application
 python app.py
 
-### 4. Open in browser
-
+4. Open in browser
 Go to: http://127.0.0.1:5000
 
 Notes:
-This project uses simulated data (no real database).
-Authentication is not secure (for demo purposes only).
-The cart and checkout are UI-only (no real payment processing).
+This project uses simulated data (no real database)
+Authentication is not secure (for demo purposes only)
+The cart and checkout are UI-only (no real payment processing)
 
 Future Improvements:
-Connect to a real database for flight information(SQLite / PostgreSQL)
+Connect to a real database for flight information (SQLite / PostgreSQL)
 Add full checkout and payment processing
 Improve mobile responsiveness
 Add persistent cart storage
