@@ -14,7 +14,7 @@
                 <span>SPIRIT</span>
             </div>
 
-            <nav class="main-nav">
+            <nav class="main-nav" aria-label="Main navigation">
                 <a href="#">Book</a>
                 <a href="#">My Trips</a>
                 <a href="#">Check-In</a>
@@ -58,7 +58,7 @@
     <section class="page-header">
         <div class="container">
             <h1>Select Your Flight</h1>
-            <p>Choose from {{ flights|length }} available flights</p>
+            <p>Choose from {{ flights|length }} available flights. Compare price, stops, and included items before selecting.</p>
         </div>
     </section>
 
@@ -83,7 +83,7 @@
 
                     <div class="slider-value-row">
                         <span>Max Price:</span>
-                        <span id="priceValue">${{ max_price }}</span>
+                        <strong id="priceValue">${{ max_price }}</strong>
                     </div>
 
                     <input type="range"
@@ -92,7 +92,8 @@
                            value="{{ max_price }}"
                            name="max_price"
                            id="priceSlider"
-                           class="range-slider">
+                           class="range-slider"
+                           aria-label="Maximum price">
 
                     <div class="range-labels">
                         <span>$49</span>
@@ -102,21 +103,22 @@
 
                 <div class="filter-card">
                     <h3>Stops</h3>
-                    <label><input type="checkbox"> Nonstop</label>
-                    <label><input type="checkbox"> 1 Stop</label>
-                    <label><input type="checkbox"> 2+ Stops</label>
+                    <label><input type="checkbox" name="stops" value="nonstop"> Nonstop</label>
+                    <label><input type="checkbox" name="stops" value="1stop"> 1 Stop</label>
+                    <label><input type="checkbox" name="stops" value="2plus"> 2+ Stops</label>
                 </div>
 
                 <div class="filter-card">
                     <h3>Departure Time</h3>
-                    <label><input type="checkbox"> Morning (5am - 12pm)</label>
-                    <label><input type="checkbox"> Afternoon (12pm - 6pm)</label>
-                    <label><input type="checkbox"> Evening (6pm - 12am)</label>
+                    <label><input type="checkbox" name="time" value="morning"> Morning (5am - 12pm)</label>
+                    <label><input type="checkbox" name="time" value="afternoon"> Afternoon (12pm - 6pm)</label>
+                    <label><input type="checkbox" name="time" value="evening"> Evening (6pm - 12am)</label>
                 </div>
 
                 <input type="hidden" name="sort" value="{{ sort_by }}">
 
                 <button type="submit" class="apply-filters-btn">Apply Filters</button>
+                <button type="reset" class="clear-filters-btn">Clear Filters</button>
             </form>
         </aside>
 
@@ -126,7 +128,8 @@
 
                 <form method="get" id="sort-form">
                     <input type="hidden" name="max_price" value="{{ max_price }}">
-                    <select name="sort" onchange="this.form.submit()">
+                    <label for="sortSelect" class="sr-only">Sort flights</label>
+                    <select name="sort" id="sortSelect" onchange="this.form.submit()">
                         <option value="recommended" {% if sort_by == 'recommended' %}selected{% endif %}>Recommended</option>
                         <option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: Low to High</option>
                         <option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: High to Low</option>
@@ -135,16 +138,25 @@
                 </form>
             </div>
 
+            <div class="active-filters" aria-label="Active filters">
+                <span class="filter-chip">Max price: ${{ max_price }}</span>
+                <span class="filter-chip">Sorted by: {{ sort_by }}</span>
+            </div>
+
             {% for flight in flights %}
             <article class="flight-card">
                 <div class="flight-main">
                     <div class="airline-row">
                         <div class="airline-badge">✈</div>
+
                         <div>
                             <h3>{{ flight.airline }}</h3>
                             <p>{{ flight.flightNumber }} · {{ flight.aircraft }}</p>
                         </div>
-                        <span class="tag">{{ flight.stopsLabel }}</span>
+
+                        <div class="tags">
+                            <span class="tag">{{ flight.stopsLabel }}</span>
+                        </div>
                     </div>
 
                     <div class="flight-times">
@@ -155,10 +167,7 @@
                         </div>
 
                         <div class="flight-path">
-                            <div class="duration">
-                                <span class="mini-duration-icon"></span>
-                                {{ flight.duration }}
-                            </div>
+                            <div class="duration">⏱ {{ flight.duration }}</div>
                             <div class="line"></div>
                             <div class="direct">{{ flight.stopsLabel }}</div>
                         </div>
@@ -170,16 +179,27 @@
                         </div>
                     </div>
 
-                    <div class="fare-includes">
-                        <strong>Included in base fare:</strong>
-                        <span>1 Personal Item</span>
-                        <span class="muted-item">Carry-On</span>
-                        <span class="muted-item">Checked Bag</span>
-                        <span class="muted-item">WiFi</span>
-                        <span class="muted-item">Snacks & Drinks</span>
-                    </div>
+                    <details class="fare-dropdown">
+    <summary>Base fare information</summary>
 
-                    <div class="price-breakdown-link">ⓘ Full Price Breakdown & Add-Ons</div>
+    <div class="fare-includes">
+        <span class="included">✓ 1 Personal Item included</span>
+        <span class="not-included">✕ Carry-On not included</span>
+        <span class="not-included">✕ Checked Bag not included</span>
+        <span class="not-included">✕ WiFi not included</span>
+        <span class="not-included">✕ Snacks & Drinks not included</span>
+    </div>
+</details>
+
+                    <details class="details-toggle">
+                        <summary>View full price breakdown and add-ons</summary>
+                        <div class="details-content">
+                            <p>
+                                Bare Fare includes only one personal item. Standard includes a carry-on and seat selection,
+                                which may be better for travelers who want fewer surprise fees.
+                            </p>
+                        </div>
+                    </details>
                 </div>
 
                 <div class="flight-side">
@@ -190,24 +210,31 @@
                     <div class="fare-box selected-fare">
                         <div class="fare-label">BARE FARE</div>
                         <div class="fare-price">${{ flight.totalPrice }}</div>
+                        <div class="fare-extra">Personal item only</div>
                     </div>
 
                     <div class="fare-box">
                         <div class="fare-label">STANDARD</div>
                         <div class="fare-price">${{ flight.standardPrice }}</div>
-                        <div class="fare-extra">+ Carry-on + Seat</div>
+                        <div class="fare-extra">Carry-on + seat included</div>
+                        <div class="recommended-note">Recommended for most travelers</div>
                     </div>
 
                     <button class="select-flight-btn">Select Flight</button>
 
                     <label class="compare-check">
-                        <input type="checkbox"> Compare
+                        <input type="checkbox" class="compare-box"> Compare
                     </label>
                 </div>
             </article>
             {% endfor %}
         </section>
     </main>
+
+    <div class="compare-bar" id="compareBar" hidden>
+        <span id="compareText">0 flights selected for comparison</span>
+        <button type="button">Compare Selected Flights</button>
+    </div>
 
     <script>
         const priceSlider = document.getElementById("priceSlider");
@@ -218,6 +245,28 @@
                 priceValue.textContent = "$" + this.value;
             });
         }
+
+        const compareBoxes = document.querySelectorAll(".compare-box");
+        const compareBar = document.getElementById("compareBar");
+        const compareText = document.getElementById("compareText");
+
+        compareBoxes.forEach(box => {
+            box.addEventListener("change", () => {
+                const selected = document.querySelectorAll(".compare-box:checked").length;
+
+                if (selected > 0) {
+                    compareBar.hidden = false;
+                    compareText.textContent = selected + " flight" + (selected > 1 ? "s" : "") + " selected for comparison";
+                } else {
+                    compareBar.hidden = true;
+                }
+
+                if (selected > 3) {
+                    box.checked = false;
+                    alert("You can compare up to 3 flights at a time.");
+                }
+            });
+        });
     </script>
 </body>
 </html>
