@@ -49,16 +49,23 @@ body {
     color: #111111;
 }
 
+.main-nav a.active {
+    color: #111111;
+    font-weight: 800;
+    border-bottom: 2px solid #ffc700;
+    padding-bottom: 4px;
+}
+
 .main-nav {
     display: flex;
     gap: 28px;
 }
 
-.main-nav a {
-    text-decoration: none;
-    color: #5c6475;
-    font-size: 0.95rem;
-}
+    .main-nav a {
+        text-decoration: none;
+        color: #5c6475;
+        font-size: 0.95rem;
+    }
 
 .top-icons {
     display: flex;
@@ -80,7 +87,6 @@ body {
     width: 18px;
     height: 12px;
     border: 2px solid #000;
-    border-top: 2px solid #000;
     border-radius: 2px;
     transform: skew(-10deg);
 }
@@ -167,29 +173,65 @@ body {
     width: 72px;
 }
 
-.progress-step .circle {
-    width: 36px;
-    height: 36px;
+    .progress-step .circle {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 3px solid #cfd6df;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 8px;
+    }
+
+    .progress-step.complete .circle,
+    .progress-step.active .circle {
+        background: #ffc700;
+        border-color: #ffc700;
+        color: #000000;
+    }
+
+    .progress-step.active {
+        color: #1c2333;
+        font-weight: 700;
+    }
+
+.icon-search {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #000;
     border-radius: 50%;
-    background: #ffffff;
-    border: 3px solid #cfd6df;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 8px;
 }
 
-.progress-step.complete .circle,
-.progress-step.active .circle {
-    background: #ffc700;
-    border-color: #ffc700;
-    color: #000000;
+    .icon-search::after {
+        content: "";
+        position: absolute;
+        width: 7px;
+        height: 2px;
+        background: #000;
+        right: -5px;
+        bottom: -2px;
+        transform: rotate(45deg);
+        transform-origin: center;
+    }
+
+.icon-card {
+    width: 16px;
+    height: 11px;
+    border: 2px solid #000;
+    border-radius: 2px;
 }
 
-.progress-step.active {
-    color: #1c2333;
-    font-weight: 700;
-}
+    .icon-card::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        right: 2px;
+        top: 3px;
+        height: 2px;
+        background: #000;
+    }
 
 .page-header {
     background: #ffffff;
@@ -197,15 +239,15 @@ body {
     padding: 26px 0;
 }
 
-.page-header h1 {
-    margin: 0 0 8px;
-    font-size: 2.2rem;
-}
+    .page-header h1 {
+        margin: 0 0 8px;
+        font-size: 2.2rem;
+    }
 
-.page-header p {
-    margin: 0;
-    color: #6b7280;
-}
+    .page-header p {
+        margin: 0;
+        color: #6b7280;
+    }
 
 .trip-summary {
     padding: 26px 0 18px;
@@ -271,17 +313,17 @@ body {
     margin-bottom: 16px;
 }
 
-.filter-card h3 {
-    margin-top: 0;
-    margin-bottom: 16px;
-    font-size: 1.15rem;
-}
+    .filter-card h3 {
+        margin-top: 0;
+        margin-bottom: 16px;
+        font-size: 1.15rem;
+    }
 
-.filter-card label {
-    display: block;
-    margin-bottom: 12px;
-    color: #333b4d;
-}
+    .filter-card label {
+        display: block;
+        margin-bottom: 12px;
+        color: #333b4d;
+    }
 
 .slider-value-row,
 .range-labels,
@@ -306,17 +348,17 @@ body {
     margin-bottom: 10px;
 }
 
-.results-header p {
-    color: #6b7280;
-    margin: 0;
-}
+    .results-header p {
+        color: #6b7280;
+        margin: 0;
+    }
 
-.results-header select {
-    border: 1px solid #cfd6df;
-    border-radius: 8px;
-    padding: 10px 12px;
-    background: #ffffff;
-}
+    .results-header select {
+        border: 1px solid #cfd6df;
+        border-radius: 8px;
+        padding: 10px 12px;
+        background: #ffffff;
+    }
 
 .active-filters {
     justify-content: flex-start;
@@ -355,14 +397,14 @@ body {
     margin-bottom: 18px;
 }
 
-.airline-row h3 {
-    margin: 0 0 4px;
-}
+    .airline-row h3 {
+        margin: 0 0 4px;
+    }
 
-.airline-row p {
-    margin: 0;
-    color: #6b7280;
-}
+    .airline-row p {
+        margin: 0;
+        color: #6b7280;
+    }
 
 .tags {
     margin-left: auto;
@@ -427,14 +469,33 @@ body {
     color: #6b7280;
 }
 
+.fare-dropdown {
+    padding-top: 14px;
+    border-top: 1px solid #eceff3;
+    margin-top: 12px;
+}
+
+    .fare-dropdown summary {
+        cursor: pointer;
+        color: #495264;
+        font-weight: 800;
+        font-size: 1rem;
+        list-style: disclosure-closed;
+    }
+
+    .fare-dropdown[open] summary {
+        margin-bottom: 12px;
+        list-style: disclosure-open;
+    }
+
 .fare-includes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 8px;
     font-size: 0.92rem;
-    padding-top: 12px;
-    border-top: 1px solid #eceff3;
     color: #495264;
+    padding: 0;
+    border-top: none;
 }
 
 .included {
@@ -450,11 +511,11 @@ body {
     margin-top: 16px;
 }
 
-.details-toggle summary {
-    cursor: pointer;
-    color: #495264;
-    font-weight: 700;
-}
+    .details-toggle summary {
+        cursor: pointer;
+        color: #495264;
+        font-weight: 700;
+    }
 
 .details-content {
     margin-top: 10px;
@@ -509,42 +570,6 @@ body {
     margin-top: 4px;
 }
 
-.icon-search {
-    width: 12px;
-    height: 12px;
-    border: 2px solid #000;
-    border-radius: 50%;
-}
-
-.icon-search::after {
-    content: "";
-    position: absolute;
-    width: 7px;
-    height: 2px;
-    background: #000;
-    right: -5px;
-    bottom: -2px;
-    transform: rotate(45deg);
-    transform-origin: center;
-}
-
-.icon-card {
-    width: 16px;
-    height: 11px;
-    border: 2px solid #000;
-    border-radius: 2px;
-}
-
-.icon-card::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    right: 2px;
-    top: 3px;
-    height: 2px;
-    background: #000;
-}
-
 .fare-extra {
     color: #6b7280;
     font-size: 0.85rem;
@@ -556,35 +581,6 @@ body {
     font-weight: 700;
     color: #1d7f39;
     margin-top: 6px;
-}
-
-.fare-dropdown {
-    padding-top: 14px;
-    border-top: 1px solid #eceff3;
-    margin-top: 12px;
-}
-
-.fare-dropdown summary {
-    cursor: pointer;
-    color: #495264;
-    font-weight: 800;
-    font-size: 1rem;
-    list-style: disclosure-closed;
-}
-
-.fare-dropdown[open] summary {
-    margin-bottom: 12px;
-    list-style: disclosure-open;
-}
-
-.fare-includes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 8px;
-    font-size: 0.92rem;
-    color: #495264;
-    padding: 0;
-    border-top: none;
 }
 
 .select-flight-btn {
@@ -619,13 +615,77 @@ body {
     box-shadow: 0 -4px 12px rgba(0,0,0,0.15);
 }
 
-.compare-bar button {
-    background: #ffc700;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 8px;
+    .compare-bar button {
+        background: #ffc700;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+/* Compare page styles */
+.compare-page {
+    padding-top: 32px;
+    padding-bottom: 48px;
+}
+
+    .compare-page h1 {
+        margin-bottom: 8px;
+    }
+
+    .compare-page > p {
+        color: #6b7280;
+        margin-bottom: 24px;
+    }
+
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.compare-card {
+    background: #ffffff;
+    border: 1px solid #d9dee6;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+    .compare-card h2 {
+        margin-top: 0;
+    }
+
+    .compare-card p {
+        margin: 10px 0;
+    }
+
+    .compare-card hr {
+        border: none;
+        border-top: 1px solid #d9dee6;
+        margin: 14px 0;
+    }
+
+    .compare-card .select-flight-btn {
+        width: 100%;
+        margin-top: 16px;
+    }
+
+.compare-empty {
+    background: #ffffff;
+    border: 1px solid #d9dee6;
+    border-radius: 14px;
+    padding: 24px;
+    margin-top: 24px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 24px;
+    color: #1c2333;
     font-weight: 700;
-    cursor: pointer;
 }
 
 @media (max-width: 1000px) {
@@ -654,10 +714,10 @@ body {
         display: block;
     }
 
-    .flight-times .time-block,
-    .flight-path {
-        margin-bottom: 14px;
-    }
+        .flight-times .time-block,
+        .flight-path {
+            margin-bottom: 14px;
+        }
 
     .progress-wrap {
         max-width: 90%;
@@ -671,5 +731,9 @@ body {
     .compare-bar {
         flex-direction: column;
         text-align: center;
+    }
+
+    .compare-grid {
+        grid-template-columns: 1fr;
     }
 }

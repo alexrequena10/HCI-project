@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>My Trips</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-logo">✈</div>
+                <span>SPIRIT</span>
+            </div>
+
+            <nav class="main-nav">
+                <a href="/">Book</a>
+                <a href="/trips" class="active">My Trips</a>
+                <a href="/checkin">Check-In</a>
+                <a href="/status">Flight Status</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container compare-page">
+        <h1>My Trips</h1>
+        <p>This page will show booked trips, passenger details, and upcoming travel information.</p>
+
+        <div class="compare-card">
+            <h2>No Trips Found</h2>
+            <p>Once a user selects and books a flight, it will appear here.</p>
+        </div>
+
+        <a href="/" class="back-link">Back to booking</a>
+    </main>
+</body>
+</html>

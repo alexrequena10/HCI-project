@@ -15,11 +15,10 @@
             </div>
 
             <nav class="main-nav" aria-label="Main navigation">
-                <a href="#">Book</a>
-                <a href="#">My Trips</a>
-                <a href="#">Check-In</a>
-                <a href="#">Flight Status</a>
-                <a href="#">Deals</a>
+                <a href="/" class="active">Book</a>
+                <a href="/trips">My Trips</a>
+                <a href="/checkin">Check-In</a>
+                <a href="/status">Flight Status</a>
             </nav>
 
             <div class="top-icons">
@@ -103,16 +102,44 @@
 
                 <div class="filter-card">
                     <h3>Stops</h3>
-                    <label><input type="checkbox" name="stops" value="nonstop"> Nonstop</label>
-                    <label><input type="checkbox" name="stops" value="1stop"> 1 Stop</label>
-                    <label><input type="checkbox" name="stops" value="2plus"> 2+ Stops</label>
+                    <label>
+                        <input type="checkbox" name="stops" value="nonstop"
+                               {% if 'nonstop' in selected_stops %}checked{% endif %}>
+                        Nonstop
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="stops" value="1stop"
+                               {% if '1stop' in selected_stops %}checked{% endif %}>
+                        1 Stop
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="stops" value="2plus"
+                               {% if '2plus' in selected_stops %}checked{% endif %}>
+                        2+ Stops
+                    </label>
                 </div>
 
                 <div class="filter-card">
                     <h3>Departure Time</h3>
-                    <label><input type="checkbox" name="time" value="morning"> Morning (5am - 12pm)</label>
-                    <label><input type="checkbox" name="time" value="afternoon"> Afternoon (12pm - 6pm)</label>
-                    <label><input type="checkbox" name="time" value="evening"> Evening (6pm - 12am)</label>
+                    <label>
+                        <input type="checkbox" name="time" value="morning"
+                               {% if 'morning' in selected_times %}checked{% endif %}>
+                        Morning (5am - 12pm)
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="time" value="afternoon"
+                               {% if 'afternoon' in selected_times %}checked{% endif %}>
+                        Afternoon (12pm - 6pm)
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="time" value="evening"
+                               {% if 'evening' in selected_times %}checked{% endif %}>
+                        Evening (6pm - 12am)
+                    </label>
                 </div>
 
                 <input type="hidden" name="sort" value="{{ sort_by }}">
@@ -129,7 +156,7 @@
                 <form method="get" id="sort-form">
                     <input type="hidden" name="max_price" value="{{ max_price }}">
                     <label for="sortSelect" class="sr-only">Sort flights</label>
-                    <select name="sort" id="sortSelect" onchange="this.form.submit()">
+                    <select name="sort" id="sortSelect" onchange = "this.form.submit()">
                         <option value="recommended" {% if sort_by == 'recommended' %}selected{% endif %}>Recommended</option>
                         <option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: Low to High</option>
                         <option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: High to Low</option>
@@ -180,16 +207,16 @@
                     </div>
 
                     <details class="fare-dropdown">
-    <summary>Base fare information</summary>
+                        <summary>Base fare information</summary>
 
-    <div class="fare-includes">
-        <span class="included">✓ 1 Personal Item included</span>
-        <span class="not-included">✕ Carry-On not included</span>
-        <span class="not-included">✕ Checked Bag not included</span>
-        <span class="not-included">✕ WiFi not included</span>
-        <span class="not-included">✕ Snacks & Drinks not included</span>
-    </div>
-</details>
+                        <div class="fare-includes">
+                            <span class="included">✓ 1 Personal Item included</span>
+                            <span class="not-included">✕ Carry-On not included</span>
+                            <span class="not-included">✕ Checked Bag not included</span>
+                            <span class="not-included">✕ WiFi not included</span>
+                            <span class="not-included">✕ Snacks & Drinks not included</span>
+                        </div>
+                    </details>
 
                     <details class="details-toggle">
                         <summary>View full price breakdown and add-ons</summary>
@@ -223,7 +250,7 @@
                     <button class="select-flight-btn">Select Flight</button>
 
                     <label class="compare-check">
-                        <input type="checkbox" class="compare-box"> Compare
+                        <input type="checkbox" class="compare-box" value="{{ flight.flightNumber }}"> Compare
                     </label>
                 </div>
             </article>
@@ -233,7 +260,7 @@
 
     <div class="compare-bar" id="compareBar" hidden>
         <span id="compareText">0 flights selected for comparison</span>
-        <button type="button">Compare Selected Flights</button>
+        <button type="button" id="compareButton">Compare Selected Flights</button>
     </div>
 
     <script>
@@ -249,23 +276,46 @@
         const compareBoxes = document.querySelectorAll(".compare-box");
         const compareBar = document.getElementById("compareBar");
         const compareText = document.getElementById("compareText");
+        const compareButton = document.getElementById("compareButton");
+
+        function updateCompareBar() {
+            const selectedBoxes = document.querySelectorAll(".compare-box:checked");
+            const selectedCount = selectedBoxes.length;
+
+            if (selectedCount > 0) {
+                compareBar.hidden = false;
+                compareText.textContent = selectedCount + " flight" + (selectedCount > 1 ? "s" : "") + " selected for comparison";
+            } else {
+                compareBar.hidden = true;
+            }
+        }
 
         compareBoxes.forEach(box => {
             box.addEventListener("change", () => {
-                const selected = document.querySelectorAll(".compare-box:checked").length;
+                const selectedBoxes = document.querySelectorAll(".compare-box:checked");
 
-                if (selected > 0) {
-                    compareBar.hidden = false;
-                    compareText.textContent = selected + " flight" + (selected > 1 ? "s" : "") + " selected for comparison";
-                } else {
-                    compareBar.hidden = true;
-                }
-
-                if (selected > 3) {
+                if (selectedBoxes.length > 3) {
                     box.checked = false;
                     alert("You can compare up to 3 flights at a time.");
                 }
+
+                updateCompareBar();
             });
+        });
+
+        compareButton.addEventListener("click", () => {
+            const selectedFlights = Array.from(document.querySelectorAll(".compare-box:checked"))
+                .map(box => box.value);
+
+            if (selectedFlights.length === 0) {
+                return;
+            }
+
+            const queryString = selectedFlights
+                .map(flightNumber => "flight=" + encodeURIComponent(flightNumber))
+                .join("&");
+
+            window.location.href = "/compare?" + queryString;
         });
     </script>
 </body>

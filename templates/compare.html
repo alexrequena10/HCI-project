@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Compare Flights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-logo">✈</div>
+                <span>SPIRIT</span>
+            </div>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/" class="active">Book</a>
+                <a href="/trips">My Trips</a>
+                <a href="/checkin">Check-In</a>
+                <a href="/status">Flight Status</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container compare-page">
+        <h1>Compare Flights</h1>
+        <p>Review your selected flights side by side.</p>
+
+        {% if flights %}
+        <div class="compare-grid">
+            {% for flight in flights %}
+            <div class="compare-card">
+                <h2>{{ flight.airline }}</h2>
+                <p>{{ flight.flightNumber }} · {{ flight.aircraft }}</p>
+
+                <hr>
+
+                <p><strong>Departure:</strong> {{ flight.departureTime }} from {{ flight.departureAirport }}</p>
+                <p><strong>Arrival:</strong> {{ flight.arrivalTime }} at {{ flight.arrivalAirport }}</p>
+                <p><strong>Route:</strong> {{ flight.departureCity }} to {{ flight.arrivalCity }}</p>
+                <p><strong>Duration:</strong> {{ flight.duration }}</p>
+                <p><strong>Stops:</strong> {{ flight.stopsLabel }}</p>
+                <p><strong>Bare Fare:</strong> ${{ flight.totalPrice }}</p>
+                <p><strong>Standard:</strong> ${{ flight.standardPrice }}</p>
+
+                <button class="select-flight-btn">Select This Flight</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="compare-empty">
+            <h2>No flights selected</h2>
+            <p>Go back to the booking page and select up to 3 flights to compare.</p>
+        </div>
+        {% endif %}
+
+        <a href="/" class="back-link">Back to flights</a>
+    </main>
+</body>
+</html>

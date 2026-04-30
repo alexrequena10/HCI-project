@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight Status</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-logo">✈</div>
+                <span>SPIRIT</span>
+            </div>
+
+            <nav class="main-nav">
+                <a href="/">Book</a>
+                <a href="/trips">My Trips</a>
+                <a href="/checkin">Check-In</a>
+                <a href="/status" class="active">Flight Status</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container compare-page">
+        <h1>Flight Status</h1>
+        <p>This page will show flight status information such as departure time, arrival time, and delays.</p>
+
+        <div class="compare-card">
+            <h2>Flight Status Lookup</h2>
+            <p><strong>Flight Number:</strong> To be implemented</p>
+            <p><strong>Date:</strong> To be implemented</p>
+        </div>
+
+        <a href="/" class="back-link">Back to booking</a>
+    </main>
+</body>
+</html>

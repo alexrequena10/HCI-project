@@ -28,6 +28,7 @@ def parse_time_to_minutes(time_text):
 def enrich_flight(flight):
     total_price = flight["baseFare"] + flight["taxes"] + flight["fees"]
     standard_price = total_price + 65
+
     return {
         **flight,
         "totalPrice": total_price,
@@ -43,6 +44,7 @@ def sort_flights(flights, sort_by):
         return sorted(flights, key=lambda flight: flight["totalPrice"], reverse=True)
     if sort_by == "departure":
         return sorted(flights, key=lambda flight: parse_time_to_minutes(flight["departureTime"]))
+
     return flights
 
 
@@ -50,6 +52,8 @@ def sort_flights(flights, sort_by):
 def booking_page():
     sort_by = request.args.get("sort", "recommended")
     max_price = request.args.get("max_price", "500")
+    selected_stops = request.args.getlist("stops")
+    selected_times = request.args.getlist("time")
 
     flights = [enrich_flight(flight) for flight in load_flights()]
 
@@ -58,7 +62,42 @@ def booking_page():
     except ValueError:
         max_price_value = 500
 
-    flights = [flight for flight in flights if flight["totalPrice"] <= max_price_value]
+    # Price filter
+    flights = [
+        flight for flight in flights
+        if flight["totalPrice"] <= max_price_value
+    ]
+
+    # Stops filter
+    if selected_stops:
+        filtered_flights = []
+
+        for flight in flights:
+            if "nonstop" in selected_stops and flight["stops"] == 0:
+                filtered_flights.append(flight)
+            elif "1stop" in selected_stops and flight["stops"] == 1:
+                filtered_flights.append(flight)
+            elif "2plus" in selected_stops and flight["stops"] >= 2:
+                filtered_flights.append(flight)
+
+        flights = filtered_flights
+
+    # Departure time filter
+    if selected_times:
+        filtered_flights = []
+
+        for flight in flights:
+            minutes = parse_time_to_minutes(flight["departureTime"])
+
+            if "morning" in selected_times and 300 <= minutes < 720:
+                filtered_flights.append(flight)
+            elif "afternoon" in selected_times and 720 <= minutes < 1080:
+                filtered_flights.append(flight)
+            elif "evening" in selected_times and 1080 <= minutes <= 1439:
+                filtered_flights.append(flight)
+
+        flights = filtered_flights
+
     flights = sort_flights(flights, sort_by)
 
     trip_summary = {
@@ -75,7 +114,41 @@ def booking_page():
         trip=trip_summary,
         sort_by=sort_by,
         max_price=max_price_value,
+        selected_stops=selected_stops,
+        selected_times=selected_times,
     )
+
+
+@app.route("/compare")
+def compare_page():
+    selected_flights = request.args.getlist("flight")
+
+    flights = [enrich_flight(flight) for flight in load_flights()]
+
+    compare_flights = [
+        flight for flight in flights
+        if flight["flightNumber"] in selected_flights
+    ]
+
+    return render_template(
+        "compare.html",
+        flights=compare_flights
+    )
+
+
+@app.route("/trips")
+def trips():
+    return render_template("trips.html")
+
+
+@app.route("/checkin")
+def checkin():
+    return render_template("checkin.html")
+
+
+@app.route("/status")
+def status():
+    return render_template("status.html")
 
 
 if __name__ == "__main__":
