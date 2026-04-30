@@ -8,17 +8,39 @@
 <body>
     <header class="topbar">
         <div class="topbar-inner">
+
+            <!-- LEFT: Brand -->
             <div class="brand">
                 <div class="brand-logo">✈</div>
                 <span>SPIRIT</span>
             </div>
 
+            <!-- MIDDLE: Navigation -->
             <nav class="main-nav" aria-label="Main navigation">
                 <a href="/" class="active">Book</a>
                 <a href="/trips">My Trips</a>
                 <a href="/checkin">Check-In</a>
                 <a href="/status">Flight Status</a>
             </nav>
+
+            <!-- RIGHT: Icons -->
+            <div class="top-icons">
+                <a href="#" class="icon-cart-link" aria-label="Cart">
+                    <svg class="icon-cart" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.5 13h11l2-8H6"></path>
+                    </svg>
+                </a>
+
+                <a href="/profile" class="icon-user-link" aria-label="Profile">
+                    <svg class="icon-user" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                    </svg>
+                </a>
+            </div>
+
         </div>
     </header>
 
@@ -29,21 +51,53 @@
         {% if flights %}
         <div class="compare-grid">
             {% for flight in flights %}
-            <div class="compare-card">
-                <h2>{{ flight.airline }}</h2>
-                <p>{{ flight.flightNumber }} · {{ flight.aircraft }}</p>
+            <div class="compare-flight-card">
+                <div class="airline-row">
+                    <div class="airline-badge">✈</div>
+                    <div>
+                        <h3>{{ flight.airline }}</h3>
+                        <p>{{ flight.flightNumber }} · {{ flight.aircraft }}</p>
+                    </div>
+                    <span class="tag">{{ flight.stopsLabel }}</span>
+                </div>
 
-                <hr>
+                <div class="compare-times">
+                    <div>
+                        <div class="time">{{ flight.departureTime }}</div>
+                        <div class="airport">{{ flight.departureAirport }}</div>
+                        <div class="city">{{ flight.departureCity }}</div>
+                    </div>
 
-                <p><strong>Departure:</strong> {{ flight.departureTime }} from {{ flight.departureAirport }}</p>
-                <p><strong>Arrival:</strong> {{ flight.arrivalTime }} at {{ flight.arrivalAirport }}</p>
-                <p><strong>Route:</strong> {{ flight.departureCity }} to {{ flight.arrivalCity }}</p>
-                <p><strong>Duration:</strong> {{ flight.duration }}</p>
-                <p><strong>Stops:</strong> {{ flight.stopsLabel }}</p>
-                <p><strong>Bare Fare:</strong> ${{ flight.totalPrice }}</p>
-                <p><strong>Standard:</strong> ${{ flight.standardPrice }}</p>
+                    <div class="flight-path">
+                        <div class="duration">{{ flight.duration }}</div>
+                        <div class="line"></div>
+                        <div class="direct">{{ flight.stopsLabel }}</div>
+                    </div>
 
-                <button class="select-flight-btn">Select This Flight</button>
+                    <div>
+                        <div class="time">{{ flight.arrivalTime }}</div>
+                        <div class="airport">{{ flight.arrivalAirport }}</div>
+                        <div class="city">{{ flight.arrivalCity }}</div>
+                    </div>
+                </div>
+
+                <div class="compare-fares">
+                    <div class="fare-box selected-fare">
+                        <div class="fare-label">BARE FARE</div>
+                        <div class="fare-price">${{ flight.totalPrice }}</div>
+                        <div class="fare-extra">Personal item only</div>
+                    </div>
+
+                    <div class="fare-box">
+                        <div class="fare-label">STANDARD</div>
+                        <div class="fare-price">${{ flight.standardPrice }}</div>
+                        <div class="fare-extra">Carry-on + seat included</div>
+                    </div>
+                </div>
+
+                <a href="/cart?flight={{ flight.flightNumber }}" class="select-flight-btn">
+                    Select This Flight
+                </a>
             </div>
             {% endfor %}
         </div>

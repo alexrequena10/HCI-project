@@ -7,17 +7,39 @@
 <body>
     <header class="topbar">
         <div class="topbar-inner">
+
+            <!-- LEFT: Brand -->
             <div class="brand">
                 <div class="brand-logo">✈</div>
                 <span>SPIRIT</span>
             </div>
 
-            <nav class="main-nav">
+            <!-- MIDDLE: Navigation -->
+            <nav class="main-nav" aria-label="Main navigation">
                 <a href="/">Book</a>
                 <a href="/trips">My Trips</a>
                 <a href="/checkin">Check-In</a>
                 <a href="/status" class="active">Flight Status</a>
             </nav>
+
+            <!-- RIGHT: Icons -->
+            <div class="top-icons">
+                <a href="/cart" class="icon-cart-link" aria-label="Cart">
+                    <svg class="icon-cart" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.5 13h11l2-8H6"></path>
+                    </svg>
+                </a>
+
+                <a href="/profile" class="icon-user-link" aria-label="Profile">
+                    <svg class="icon-user" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                    </svg>
+                </a>
+            </div>
+
         </div>
     </header>
 

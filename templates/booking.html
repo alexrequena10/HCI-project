@@ -9,11 +9,14 @@
 <body>
     <header class="topbar">
         <div class="topbar-inner">
+
+            <!-- LEFT: Brand -->
             <div class="brand">
                 <div class="brand-logo">✈</div>
                 <span>SPIRIT</span>
             </div>
 
+            <!-- MIDDLE: Navigation -->
             <nav class="main-nav" aria-label="Main navigation">
                 <a href="/" class="active">Book</a>
                 <a href="/trips">My Trips</a>
@@ -21,38 +24,27 @@
                 <a href="/status">Flight Status</a>
             </nav>
 
+            <!-- RIGHT: Icons -->
             <div class="top-icons">
-                <span class="icon-cart" aria-label="Cart"></span>
-                <span class="icon-user" aria-label="Profile"></span>
+                <a href="/cart" class="icon-cart-link" aria-label="Cart">
+                    <svg class="icon-cart" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.5 13h11l2-8H6"></path>
+                    </svg>
+                </a>
+
+                <a href="/profile" class="icon-user-link" aria-label="Profile">
+                    <svg class="icon-user" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                    </svg>
+                </a>
             </div>
+
         </div>
     </header>
 
-    <section class="progress-section">
-        <div class="progress-wrap">
-            <div class="progress-line"></div>
-
-            <div class="progress-step complete">
-                <div class="circle"><span class="icon-search"></span></div>
-                <span>Search</span>
-            </div>
-
-            <div class="progress-step active">
-                <div class="circle"><span class="icon-plane">✈</span></div>
-                <span>Choose</span>
-            </div>
-
-            <div class="progress-step">
-                <div class="circle"><span class="icon-card"></span></div>
-                <span>Payment</span>
-            </div>
-
-            <div class="progress-step">
-                <div class="circle"><span class="icon-check">✓</span></div>
-                <span>Booked</span>
-            </div>
-        </div>
-    </section>
 
     <section class="page-header">
         <div class="container">
@@ -156,11 +148,11 @@
                 <form method="get" id="sort-form">
                     <input type="hidden" name="max_price" value="{{ max_price }}">
                     <label for="sortSelect" class="sr-only">Sort flights</label>
-                    <select name="sort" id="sortSelect" onchange = "this.form.submit()">
-                        <option value="recommended" {% if sort_by == 'recommended' %}selected{% endif %}>Recommended</option>
-                        <option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: Low to High</option>
-                        <option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: High to Low</option>
-                        <option value="departure" {% if sort_by == 'departure' %}selected{% endif %}>Departure Time</option>
+                    <select name="sort" id="sortSelect" onchange="this.form.submit()">
+                        <option value="recommended" {% if sort_by =='recommended' %}selected{% endif %}>Recommended</option>
+                        <option value="price_low" {% if sort_by =='price_low' %}selected{% endif %}>Price: Low to High</option>
+                        <option value="price_high" {% if sort_by =='price_high' %}selected{% endif %}>Price: High to Low</option>
+                        <option value="departure" {% if sort_by =='departure' %}selected{% endif %}>Departure Time</option>
                     </select>
                 </form>
             </div>
@@ -231,23 +223,28 @@
 
                 <div class="flight-side">
                     <div class="starting-at">Starting at</div>
-                    <div class="big-price">${{ flight.totalPrice }}</div>
+                    <div class="big-price" id="price-{{ flight.flightNumber }}">
+                        ${{ flight.totalPrice }}
+                    </div>
                     <div class="per-person">per person</div>
 
-                    <div class="fare-box selected-fare">
+                    <div class="fare-box selected-fare" data-price="{{ flight.totalPrice }}" data-fare="bare">
                         <div class="fare-label">BARE FARE</div>
                         <div class="fare-price">${{ flight.totalPrice }}</div>
                         <div class="fare-extra">Personal item only</div>
                     </div>
 
-                    <div class="fare-box">
+                    <div class="fare-box" data-price="{{ flight.standardPrice }}">
                         <div class="fare-label">STANDARD</div>
                         <div class="fare-price">${{ flight.standardPrice }}</div>
                         <div class="fare-extra">Carry-on + seat included</div>
                         <div class="recommended-note">Recommended for most travelers</div>
                     </div>
 
-                    <button class="select-flight-btn">Select Flight</button>
+                    <a href="/cart?flight={{ flight.flightNumber }}"
+                       class="select-flight-btn select-flight-link">
+                        Select Flight
+                    </a>
 
                     <label class="compare-check">
                         <input type="checkbox" class="compare-box" value="{{ flight.flightNumber }}"> Compare
@@ -318,5 +315,49 @@
             window.location.href = "/compare?" + queryString;
         });
     </script>
+
+    <script>
+        document.querySelectorAll(".flight-card").forEach(card => {
+            const fareBoxes = card.querySelectorAll(".fare-box");
+            const priceDisplay = card.querySelector(".big-price");
+            const selectBtn = card.querySelector(".select-flight-link");
+
+            fareBoxes.forEach(box => {
+                box.addEventListener("click", () => {
+                    fareBoxes.forEach(b => b.classList.remove("selected-fare"));
+                    box.classList.add("selected-fare");
+
+                    const price = box.getAttribute("data-price");
+                    const fareType = box.getAttribute("data-fare");
+
+                    priceDisplay.textContent = "$" + price;
+
+                    if (selectBtn) {
+                        const url = new URL(selectBtn.href, window.location.origin);
+                        url.searchParams.set("fare", fareType);
+                        selectBtn.href = url.toString();
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script>
+        document.querySelectorAll(".flight-card").forEach(card => {
+            const fareBoxes = card.querySelectorAll(".fare-box");
+            const selectBtn = card.querySelector(".select-flight-link");
+
+            fareBoxes.forEach(box => {
+                box.addEventListener("click", () => {
+                    const fareType = box.innerText.includes("STANDARD") ? "standard" : "bare";
+
+                    const url = new URL(selectBtn.href, window.location.origin);
+                    url.searchParams.set("fare", fareType);
+                    selectBtn.href = url.toString();
+                });
+            });
+        });
+    </script>
+
 </body>
 </html>

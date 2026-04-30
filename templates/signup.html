@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <main class="container compare-page">
+        <h1>Create Account</h1>
+
+        <form method="POST">
+            <input type="email" name="email" placeholder="Email" required><br><br>
+            <input type="password" placeholder="Password" required><br><br>
+
+            <button type="submit" class="select-flight-btn">Sign Up</button>
+        </form>
+
+        <a href="/login">Already have an account?</a>
+    </main>
+
+</body>
+</html>

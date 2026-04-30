@@ -1,8 +1,9 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for, session
 import json
 from pathlib import Path
 
 app = Flask(__name__)
+app.secret_key = "super_secret_key"
 
 BASE_DIR = Path(__file__).parent
 FLIGHTS_FILE = BASE_DIR / "flights.json"
@@ -135,20 +136,85 @@ def compare_page():
         flights=compare_flights
     )
 
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        email = request.form.get("email")
+
+        # fake login (no database yet)
+        session["user"] = {
+            "email": email
+        }
+
+        return redirect(url_for("profile"))
+
+    return render_template("login.html")
+
+
+@app.route("/signup", methods=["GET", "POST"])
+def signup():
+    if request.method == "POST":
+        email = request.form.get("email")
+
+        # fake account creation
+        session["user"] = {
+            "email": email
+        }
+
+        return redirect(url_for("profile"))
+
+    return render_template("signup.html")
+
+@app.route("/cart")
+def cart():
+    flight_number = request.args.get("flight")
+    fare_type = request.args.get("fare", "bare")
+    selected_flight = None
+
+    if flight_number:
+        flights = [enrich_flight(flight) for flight in load_flights()]
+        selected_flight = next(
+            (f for f in flights if f["flightNumber"] == flight_number),
+            None
+        )
+
+        if selected_flight:
+            if fare_type == "standard":
+                selected_flight["selectedPrice"] = selected_flight["standardPrice"]
+                selected_flight["selectedFare"] = "Standard"
+            else:
+                selected_flight["selectedPrice"] = selected_flight["totalPrice"]
+                selected_flight["selectedFare"] = "Bare Fare"
+
+    return render_template("cart.html", flight=selected_flight)
+
+@app.route("/profile")
+def profile():
+    user = session.get("user")
+    return render_template("profile.html", user=user)
+
+
+@app.route("/logout")
+def logout():
+    session.pop("user", None)
+    return redirect(url_for("booking_page"))
+
 
 @app.route("/trips")
 def trips():
     return render_template("trips.html")
 
-
 @app.route("/checkin")
 def checkin():
     return render_template("checkin.html")
 
-
 @app.route("/status")
 def status():
     return render_template("status.html")
+
+@app.route("/home")
+def home():
+    return render_template("home.html")
 
 
 if __name__ == "__main__":
