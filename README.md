@@ -87,7 +87,6 @@ This project is organized using a standard Flask layout:
 Make sure Python 3 is installed.
 
 ### 2. Install Flask
-```bash
 pip install flask
 
 3. Run the application
