@@ -89,18 +89,18 @@ Make sure Python 3 is installed.
 ### 2. Install Flask
 pip install flask
 
-3. Run the application
+### 3. Run the application
 python app.py
 
-4. Open in browser
+### 4. Open in browser
 Go to: http://127.0.0.1:5000
 
-Notes:
+## Notes
 This project uses simulated data (no real database)
 Authentication is not secure (for demo purposes only)
 The cart and checkout are UI-only (no real payment processing)
 
-Future Improvements:
+## Future Improvements
 Connect to a real database for flight information (SQLite / PostgreSQL)
 Add full checkout and payment processing
 Improve mobile responsiveness
