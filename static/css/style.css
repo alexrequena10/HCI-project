@@ -571,6 +571,18 @@ body {
     flex-direction: column;
 }
 
+.flight-side .select-flight-btn {
+    margin-top: 14px;
+    width: 100%;
+    align-self: stretch;
+}
+
+.flight-side {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
 .starting-at,
 .per-person {
     text-align: right;
@@ -790,6 +802,26 @@ body {
     .compare-flight-card .airline-row {
         margin-bottom: 20px;
     }
+    .select-flight-btn {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    background: #ffc700;
+    color: #111111;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.flight-side {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
 
 .compare-times {
     display: grid;

@@ -265,15 +265,13 @@
 
                     <!-- Select flight link: sends the selected flight and fare type into the add-to-cart route -->
                     <a href="/add-to-cart?flight={{ flight.flightNumber }}&fare=bare"
-                       class="btn-primary select-flight-link">
-                        Select Flight
-                    </a>
+   class="select-flight-btn select-flight-link">
+            Select Flight
+</a>
 
-                    <!-- Compare checkbox: lets users choose up to three flights to compare side-by-side -->
-                    <label class="compare-check">
-                        <input type="checkbox" class="compare-box" value="{{ flight.flightNumber }}">
-                        Compare
-                    </label>
+        <label class="compare-check">
+            <input type="checkbox" class="compare-box" value="{{ flight.flightNumber }}">Compare
+        </label>
                 </div>
             </article>
             {% endfor %}
