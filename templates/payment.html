@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-logo">✈</div>
+                <span>SPIRIT</span>
+            </div>
+
+            <nav class="main-nav">
+                <a href="/">Book</a>
+                <a href="/trips">My Trips</a>
+                <a href="/checkin">Check-In</a>
+                <a href="/status">Flight Status</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container compare-page">
+        <h1>Payment</h1>
+
+        <div class="compare-card">
+            <h2>Payment Details</h2>
+            <p>This placeholder page completes the booking flow for the prototype.</p>
+
+            <label>
+                Card Number
+                <input type="text" placeholder="1234 5678 9012 3456">
+            </label>
+
+            <label>
+                Name on Card
+                <input type="text" placeholder="John Doe">
+            </label>
+
+            <a href="/confirmation" class="select-flight-btn">Confirm Booking</a>
+        </div>
+    </main>
+</body>
+</html>
