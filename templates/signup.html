@@ -1,22 +1,79 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
     <title>Sign Up</title>
+
+    <!-- Link to shared stylesheet -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
+    <!-- =========================
+         TOP NAVIGATION BAR
+         ========================= -->
+    <header class="topbar">
+        <div class="topbar-inner">
+
+            <!-- LEFT: Brand / Logo -->
+            <div class="brand">
+                <div class="brand-logo">✈</div>
+                <span>SPIRIT</span>
+            </div>
+
+            <!-- MIDDLE: Navigation links -->
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/">Book</a>
+                <a href="/trips">My Trips</a>
+                <a href="/checkin">Check-In</a>
+                <a href="/status">Flight Status</a>
+            </nav>
+
+            <!-- RIGHT: Cart + Profile icons -->
+            <div class="top-icons">
+                <a href="/cart" class="icon-cart-link" aria-label="Cart">
+                    <svg class="icon-cart" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.5 13h11l2-8H6"></path>
+                    </svg>
+                </a>
+
+                <a href="/profile" class="icon-user-link" aria-label="Profile">
+                    <svg class="icon-user" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- =========================
+         MAIN SIGNUP PAGE CONTENT
+         ========================= -->
     <main class="container compare-page">
+
+        <!-- Page title -->
         <h1>Create Account</h1>
 
+        <!-- Signup form -->
         <form method="POST">
+
+            <!-- Email input -->
             <input type="email" name="email" placeholder="Email" required><br><br>
+
+            <!-- Password input -->
             <input type="password" placeholder="Password" required><br><br>
 
-            <button type="submit" class="select-flight-btn">Sign Up</button>
+            <!-- Submit button -->
+            <button type="submit" class="btn-primary">Sign Up</button>
         </form>
 
-        <a href="/login">Already have an account?</a>
+        <!-- Link to login page -->
+        <a href="/login" class="btn-secondary">Already have an account?</a>
+
     </main>
 
 </body>

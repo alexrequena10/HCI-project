@@ -2,27 +2,36 @@
 <html>
 <head>
     <title>My Trips</title>
+
+    <!-- Link to shared stylesheet -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
+
+    <!-- =========================
+         TOP NAVIGATION BAR
+         ========================= -->
     <header class="topbar">
         <div class="topbar-inner">
 
-            <!-- LEFT: Brand -->
+            <!-- LEFT: Brand / Logo -->
             <div class="brand">
                 <div class="brand-logo">✈</div>
                 <span>SPIRIT</span>
             </div>
 
-            <!-- MIDDLE: Navigation -->
+            <!-- MIDDLE: Navigation links -->
             <nav class="main-nav" aria-label="Main navigation">
                 <a href="/">Book</a>
+
+                <!-- Active page -->
                 <a href="/trips" class="active">My Trips</a>
+
                 <a href="/checkin">Check-In</a>
                 <a href="/status">Flight Status</a>
             </nav>
 
-            <!-- RIGHT: Icons -->
+            <!-- RIGHT: Cart + Profile icons -->
             <div class="top-icons">
                 <a href="/cart" class="icon-cart-link" aria-label="Cart">
                     <svg class="icon-cart" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
@@ -43,16 +52,27 @@
         </div>
     </header>
 
+
+    <!-- =========================
+         MAIN TRIPS PAGE CONTENT
+         ========================= -->
     <main class="container compare-page">
+
+        <!-- Page title -->
         <h1>My Trips</h1>
+
+        <!-- Description of page purpose -->
         <p>This page will show booked trips, passenger details, and upcoming travel information.</p>
 
+        <!-- Placeholder card (no trips yet) -->
         <div class="compare-card">
             <h2>No Trips Found</h2>
             <p>Once a user selects and books a flight, it will appear here.</p>
         </div>
 
-        <a href="/" class="back-link">Back to booking</a>
+        <!-- Navigation button back to booking -->
+        <a href="/" class="btn-secondary">Back to booking</a>
+
     </main>
 </body>
 </html>

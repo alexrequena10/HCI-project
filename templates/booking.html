@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Metadata and stylesheet links for the booking page -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spirit Booking Redesign</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
+    <!-- Top navigation bar: brand logo, page links, cart icon, and profile icon -->
     <header class="topbar">
         <div class="topbar-inner">
 
@@ -46,6 +48,7 @@
     </header>
 
 
+    <!-- Page title section: shows the purpose of the current page and how many flights are available -->
     <section class="page-header">
         <div class="container">
             <h1>Select Your Flight</h1>
@@ -53,6 +56,7 @@
         </div>
     </section>
 
+    <!-- Trip summary section: displays the selected route, dates, and passenger count -->
     <section class="trip-summary">
         <div class="container trip-summary-inner">
             <div class="trip-info">
@@ -60,15 +64,18 @@
                 <span>{{ trip.departureDate }} - {{ trip.returnDate }}</span>
                 <span>{{ trip.passengers }}</span>
             </div>
-            <button class="edit-search-btn">Edit Search</button>
+            <button class="btn-secondary edit-search-btn">Edit Search</button>
         </div>
     </section>
 
+    <!-- Main content layout: left sidebar contains filters, right side contains flight results -->
     <main class="container main-layout">
+        <!-- Filter sidebar: allows users to narrow down flights by price, stops, and departure time -->
         <aside class="sidebar">
             <h2>Filters</h2>
 
             <form method="get" id="filters-form">
+                <!-- Price range filter: slider updates the maximum flight price used in the search -->
                 <div class="filter-card">
                     <h3>Price Range</h3>
 
@@ -92,6 +99,7 @@
                     </div>
                 </div>
 
+                <!-- Stops filter: keeps the selected checkbox values after filters are applied -->
                 <div class="filter-card">
                     <h3>Stops</h3>
                     <label>
@@ -113,6 +121,7 @@
                     </label>
                 </div>
 
+                <!-- Departure time filter: lets users filter by morning, afternoon, or evening flights -->
                 <div class="filter-card">
                     <h3>Departure Time</h3>
                     <label>
@@ -136,12 +145,14 @@
 
                 <input type="hidden" name="sort" value="{{ sort_by }}">
 
-                <button type="submit" class="apply-filters-btn">Apply Filters</button>
-                <button type="reset" class="clear-filters-btn">Clear Filters</button>
+                <button type="submit" class="btn-primary apply-filters-btn">Apply Filters</button>
+                <button type="reset" class="btn-secondary clear-filters-btn">Clear Filters</button>
             </form>
         </aside>
 
+        <!-- Results section: displays sorted and filtered flight cards -->
         <section class="results">
+            <!-- Results header: shows flight count and sorting dropdown -->
             <div class="results-header">
                 <p>Showing {{ flights|length }} flights</p>
 
@@ -149,22 +160,25 @@
                     <input type="hidden" name="max_price" value="{{ max_price }}">
                     <label for="sortSelect" class="sr-only">Sort flights</label>
                     <select name="sort" id="sortSelect" onchange="this.form.submit()">
-                        <option value="recommended" {% if sort_by =='recommended' %}selected{% endif %}>Recommended</option>
-                        <option value="price_low" {% if sort_by =='price_low' %}selected{% endif %}>Price: Low to High</option>
-                        <option value="price_high" {% if sort_by =='price_high' %}selected{% endif %}>Price: High to Low</option>
-                        <option value="departure" {% if sort_by =='departure' %}selected{% endif %}>Departure Time</option>
+                        <option value="recommended" {% if sort_by=='recommended' %}selected{% endif %}>Recommended</option>
+                        <option value="price_low" {% if sort_by=='price_low' %}selected{% endif %}>Price: Low to High</option>
+                        <option value="price_high" {% if sort_by=='price_high' %}selected{% endif %}>Price: High to Low</option>
+                        <option value="departure" {% if sort_by=='departure' %}selected{% endif %}>Departure Time</option>
                     </select>
                 </form>
             </div>
 
+            <!-- Active filter chips: gives the user quick feedback about current filter/sort settings -->
             <div class="active-filters" aria-label="Active filters">
                 <span class="filter-chip">Max price: ${{ max_price }}</span>
                 <span class="filter-chip">Sorted by: {{ sort_by }}</span>
             </div>
 
+            <!-- Flight card loop: creates one flight card for each flight passed in from Flask -->
             {% for flight in flights %}
             <article class="flight-card">
                 <div class="flight-main">
+                    <!-- Airline row: displays airline name, flight number, aircraft, and stop label -->
                     <div class="airline-row">
                         <div class="airline-badge">✈</div>
 
@@ -178,6 +192,7 @@
                         </div>
                     </div>
 
+                    <!-- Flight time row: displays departure, duration/path, and arrival information -->
                     <div class="flight-times">
                         <div class="time-block">
                             <div class="time">{{ flight.departureTime }}</div>
@@ -198,6 +213,7 @@
                         </div>
                     </div>
 
+                    <!-- Base fare details: expandable section explaining what is included or not included -->
                     <details class="fare-dropdown">
                         <summary>Base fare information</summary>
 
@@ -210,6 +226,7 @@
                         </div>
                     </details>
 
+                    <!-- Price breakdown details: expandable explanation of fare/add-on differences -->
                     <details class="details-toggle">
                         <summary>View full price breakdown and add-ons</summary>
                         <div class="details-content">
@@ -221,6 +238,7 @@
                     </details>
                 </div>
 
+                <!-- Flight side panel: shows price, fare choices, select button, and compare checkbox -->
                 <div class="flight-side">
                     <div class="starting-at">Starting at</div>
                     <div class="big-price" id="price-{{ flight.flightNumber }}">
@@ -228,12 +246,14 @@
                     </div>
                     <div class="per-person">per person</div>
 
+                    <!-- Bare Fare option: default selected fare; JavaScript uses data attributes to update price/cart link -->
                     <div class="fare-box selected-fare" data-price="{{ flight.totalPrice }}" data-fare="bare">
                         <div class="fare-label">BARE FARE</div>
                         <div class="fare-price">${{ flight.totalPrice }}</div>
                         <div class="fare-extra">Personal item only</div>
                     </div>
 
+                    <!-- Standard option: alternate fare selection with included carry-on and seat -->
                     <div class="fare-box" data-price="{{ flight.standardPrice }}" data-fare="standard">
                         <div class="fare-label">STANDARD</div>
                         <div class="fare-price">${{ flight.standardPrice }}</div>
@@ -241,96 +261,101 @@
                         <div class="recommended-note">Recommended for most travelers</div>
                     </div>
 
-        
 
-<a href="/add-to-cart?flight={{ flight.flightNumber }}&fare=bare"
-   class="select-flight-btn select-flight-link">
-    Select Flight
-</a>
 
+                    <!-- Select flight link: sends the selected flight and fare type into the add-to-cart route -->
+                    <a href="/add-to-cart?flight={{ flight.flightNumber }}&fare=bare"
+                       class="btn-primary select-flight-link">
+                        Select Flight
+                    </a>
+
+                    <!-- Compare checkbox: lets users choose up to three flights to compare side-by-side -->
                     <label class="compare-check">
-    <input type="checkbox" class="compare-box" value="{{ flight.flightNumber }}">
-    Compare
-</label>
+                        <input type="checkbox" class="compare-box" value="{{ flight.flightNumber }}">
+                        Compare
+                    </label>
                 </div>
             </article>
             {% endfor %}
         </section>
     </main>
 
+    <!-- Compare bar: appears at the bottom when at least one flight is selected for comparison -->
     <div class="compare-bar" id="compareBar" hidden>
-    <span id="compareText">0 flights selected for comparison</span>
-    <button type="button" id="compareButton">Compare Selected Flights</button>
-</div>
+        <span id="compareText">0 flights selected for comparison</span>
+        <button type="button" id="compareButton" class="btn-primary">Compare Selected Flights</button>
+    </div>
 
+    <!-- JavaScript section: controls the price slider display and compare flight behavior -->
     <script>
-    const priceSlider = document.getElementById("priceSlider");
-    const priceValue = document.getElementById("priceValue");
+        const priceSlider = document.getElementById("priceSlider");
+        const priceValue = document.getElementById("priceValue");
 
-    if (priceSlider && priceValue) {
-        priceSlider.addEventListener("input", function () {
-            priceValue.textContent = "$" + this.value;
-        });
-    }
-
-    const compareBoxes = document.querySelectorAll(".compare-box");
-    const compareBar = document.getElementById("compareBar");
-    const compareText = document.getElementById("compareText");
-    const compareButton = document.getElementById("compareButton");
-
-    compareBoxes.forEach(box => {
-        box.addEventListener("change", () => {
-            const selectedBoxes = document.querySelectorAll(".compare-box:checked");
-
-            if (selectedBoxes.length > 3) {
-                box.checked = false;
-                alert("You can compare up to 3 flights at a time.");
-                return;
-            }
-
-            if (selectedBoxes.length > 0) {
-                compareBar.hidden = false;
-                compareText.textContent =
-                    selectedBoxes.length + " flight" + (selectedBoxes.length > 1 ? "s" : "") + " selected for comparison";
-            } else {
-                compareBar.hidden = true;
-            }
-        });
-    });
-
-    compareButton.addEventListener("click", () => {
-        const selectedValues = Array.from(document.querySelectorAll(".compare-box:checked"))
-            .map(box => "flight=" + encodeURIComponent(box.value));
-
-        if (selectedValues.length > 0) {
-            window.location.href = "/compare?" + selectedValues.join("&");
+        if (priceSlider && priceValue) {
+            priceSlider.addEventListener("input", function () {
+                priceValue.textContent = "$" + this.value;
+            });
         }
-    });
-</script>
 
-    <script>
-    document.querySelectorAll(".flight-card").forEach(card => {
-        const fareBoxes = card.querySelectorAll(".fare-box");
-        const priceDisplay = card.querySelector(".big-price");
-        const selectBtn = card.querySelector(".select-flight-link");
+        const compareBoxes = document.querySelectorAll(".compare-box");
+        const compareBar = document.getElementById("compareBar");
+        const compareText = document.getElementById("compareText");
+        const compareButton = document.getElementById("compareButton");
 
-        fareBoxes.forEach(box => {
-            box.addEventListener("click", () => {
-                fareBoxes.forEach(b => b.classList.remove("selected-fare"));
-                box.classList.add("selected-fare");
+        compareBoxes.forEach(box => {
+            box.addEventListener("change", () => {
+                const selectedBoxes = document.querySelectorAll(".compare-box:checked");
 
-                const price = box.getAttribute("data-price");
-                const fareType = box.getAttribute("data-fare");
+                if (selectedBoxes.length > 3) {
+                    box.checked = false;
+                    alert("You can compare up to 3 flights at a time.");
+                    return;
+                }
 
-                priceDisplay.textContent = "$" + price;
-
-                const url = new URL(selectBtn.href, window.location.origin);
-                url.searchParams.set("fare", fareType);
-                selectBtn.href = url.toString();
+                if (selectedBoxes.length > 0) {
+                    compareBar.hidden = false;
+                    compareText.textContent =
+                        selectedBoxes.length + " flight" + (selectedBoxes.length > 1 ? "s" : "") + " selected for comparison";
+                } else {
+                    compareBar.hidden = true;
+                }
             });
         });
-    });
-</script>
+
+        compareButton.addEventListener("click", () => {
+            const selectedValues = Array.from(document.querySelectorAll(".compare-box:checked"))
+                .map(box => "flight=" + encodeURIComponent(box.value));
+
+            if (selectedValues.length > 0) {
+                window.location.href = "/compare?" + selectedValues.join("&");
+            }
+        });
+    </script>
+
+    <!-- JavaScript section: controls fare selection, price updates, and updates the add-to-cart link -->
+    <script>
+        document.querySelectorAll(".flight-card").forEach(card => {
+            const fareBoxes = card.querySelectorAll(".fare-box");
+            const priceDisplay = card.querySelector(".big-price");
+            const selectBtn = card.querySelector(".select-flight-link");
+
+            fareBoxes.forEach(box => {
+                box.addEventListener("click", () => {
+                    fareBoxes.forEach(b => b.classList.remove("selected-fare"));
+                    box.classList.add("selected-fare");
+
+                    const price = box.getAttribute("data-price");
+                    const fareType = box.getAttribute("data-fare");
+
+                    priceDisplay.textContent = "$" + price;
+
+                    const url = new URL(selectBtn.href, window.location.origin);
+                    url.searchParams.set("fare", fareType);
+                    selectBtn.href = url.toString();
+                });
+            });
+        });
+    </script>
 
 
 </body>

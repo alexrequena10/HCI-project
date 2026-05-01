@@ -350,39 +350,39 @@ body {
     margin-top: 8px;
 }
 
-.select-flight-btn {
-    display: block;
-    width: 100%;
-    margin-top: 12px;
-    background: #ffc700;
-    border: none;
-    border-radius: 8px;
-    padding: 12px;
-    font-weight: 700;
-    text-align: center;
-    text-decoration: none; /* removes underline */
-    color: #111111; /* removes blue link color */
-    cursor: pointer;
-}
-
-    .select-flight-btn:hover {
-        background: #e6b800;
-    }
-
+/* =========================
+   BASE BUTTON STYLES
+   ========================= */
 .btn-primary,
 .btn-secondary {
     display: inline-block;
-    padding: 10px 16px;
+    padding: 12px;
     border-radius: 8px;
-    font-weight: 700;
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
     text-decoration: none;
+    border: none;
 }
 
+/* =========================
+   PRIMARY BUTTON (YELLOW)
+   ========================= */
 .btn-primary {
+    width: 100%;
     background: #ffc700;
     color: #111111;
 }
 
+    .btn-primary:hover {
+        background: #e6b800;
+    }
+
+/* =========================
+   SECONDARY BUTTON (GRAY)
+   ========================= */
 .btn-secondary {
     background: #eef1f5;
     color: #1c2333;

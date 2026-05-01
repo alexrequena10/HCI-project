@@ -2,19 +2,25 @@
 <html>
 <head>
     <title>Profile</title>
+
+    <!-- Link to shared stylesheet -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
+
+    <!-- =========================
+         TOP NAVIGATION BAR
+         ========================= -->
     <header class="topbar">
         <div class="topbar-inner">
 
-            <!-- LEFT: Brand -->
+            <!-- LEFT: Brand / Logo -->
             <div class="brand">
                 <div class="brand-logo">✈</div>
                 <span>SPIRIT</span>
             </div>
 
-            <!-- MIDDLE: Navigation -->
+            <!-- MIDDLE: Navigation links -->
             <nav class="main-nav" aria-label="Main navigation">
                 <a href="/">Book</a>
                 <a href="/trips">My Trips</a>
@@ -22,7 +28,7 @@
                 <a href="/status">Flight Status</a>
             </nav>
 
-            <!-- RIGHT: Icons -->
+            <!-- RIGHT: Cart + Profile icons -->
             <div class="top-icons">
                 <a href="/cart" class="icon-cart-link" aria-label="Cart">
                     <svg class="icon-cart" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
@@ -43,70 +49,99 @@
         </div>
     </header>
 
+
+    <!-- =========================
+         MAIN PROFILE PAGE CONTENT
+         ========================= -->
     <main class="container compare-page">
-    <h1>Profile</h1>
 
-    {% if user %}
-    <div class="profile-container">
-        <div class="profile-card">
-            <h2>Welcome back</h2>
+        <!-- Page title -->
+        <h1>Profile</h1>
 
-            <div class="profile-info">
-                <p><strong>Email:</strong> {{ user.email }}</p>
-            </div>
+        <!-- If user is logged in -->
+        {% if user %}
 
-            <div class="profile-section">
-                <h3>Recent Search</h3>
+        <div class="profile-container">
+            <div class="profile-card">
 
-                <div class="recent-search-card">
-                    <strong>LAX → JFK</strong>
-                    <p>Mar 15 - Mar 22, 2026 · 1 Passenger</p>
-                    <a href="/" class="btn-secondary">Search Again</a>
+                <!-- Welcome message -->
+                <h2>Welcome back</h2>
+
+                <!-- User information -->
+                <div class="profile-info">
+                    <p><strong>Email:</strong> {{ user.email }}</p>
                 </div>
-            </div>
 
-            <div class="profile-section">
-                <h3>Account</h3>
+                <!-- Recent search section -->
+                <div class="profile-section">
+                    <h3>Recent Search</h3>
 
+                    <div class="recent-search-card">
+                        <strong>LAX → JFK</strong>
+                        <p>Mar 15 - Mar 22, 2026 · 1 Passenger</p>
+
+                        <!-- Button to repeat search -->
+                        <a href="/" class="btn-secondary">Search Again</a>
+                    </div>
+                </div>
+
+                <!-- Account management section -->
+                <div class="profile-section">
+                    <h3>Account</h3>
+
+                    <div class="profile-actions">
+
+                        <!-- Account action buttons -->
+                        <a href="#" class="btn-secondary">Edit Profile</a>
+                        <a href="#" class="btn-secondary">Manage Travelers</a>
+                    </div>
+                </div>
+
+                <!-- Main action buttons -->
                 <div class="profile-actions">
-                    <a href="#" class="btn-secondary">Edit Profile</a>
-                    <a href="#" class="btn-secondary">Manage Travelers</a>
+
+                    <!-- Return to booking page -->
+                    <a href="/" class="btn-primary">Back to Booking</a>
+
+                    <!-- Log out user -->
+                    <a href="/logout" class="btn-secondary">Log Out</a>
                 </div>
             </div>
+        </div>
 
-            <div class="profile-actions">
-                <a href="/" class="btn-primary">Back to Booking</a>
-                <a href="/logout" class="btn-secondary">Log Out</a>
+        {% else %}
+
+        <!-- If user is NOT logged in -->
+        <div class="profile-container">
+            <div class="profile-card">
+
+                <!-- Message prompting login -->
+                <h2>Not Signed In</h2>
+                <p>Please log in or create an account to view your profile.</p>
+
+                <!-- Login/signup options -->
+                <div class="profile-actions">
+                    <a href="/login" class="btn-primary">Log In</a>
+                    <a href="/signup" class="btn-secondary">Create Account</a>
+                    <a href="/" class="btn-secondary">Continue as Guest</a>
+                </div>
             </div>
         </div>
-    </div>
 
-    {% else %}
-    <div class="profile-container">
-        <div class="profile-card">
-            <h2>Not Signed In</h2>
-            <p>Please log in or create an account to view your profile.</p>
+        <!-- Additional benefits section -->
+        <div class="signin-prompt">
+            <h2>Sign in to manage your trip</h2>
+            <p>Log in to view saved trips, passenger details, and faster checkout options.</p>
 
-            <div class="profile-actions">
-                <a href="/login" class="btn-primary">Log In</a>
-                <a href="/signup" class="btn-secondary">Create Account</a>
-                <a href="/" class="btn-secondary">Continue as Guest</a>
+            <div class="benefit-list">
+                <p>✓ Save traveler information</p>
+                <p>✓ View upcoming trips</p>
+                <p>✓ Check out faster next time</p>
             </div>
         </div>
-    </div>
 
-    <div class="signin-prompt">
-        <h2>Sign in to manage your trip</h2>
-        <p>Log in to view saved trips, passenger details, and faster checkout options.</p>
-
-        <div class="benefit-list">
-            <p>✓ Save traveler information</p>
-            <p>✓ View upcoming trips</p>
-            <p>✓ Check out faster next time</p>
-        </div>
-    </div>
-    {% endif %}
-</main>
+        {% endif %}
+    </main>
 
 </body>
-</html> 
+</html>
