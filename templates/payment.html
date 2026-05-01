@@ -3,44 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <title>Payment</title>
+
+    <!-- Link to shared stylesheet for consistent styling -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
+
+    <!-- =========================
+         TOP NAVIGATION BAR
+         ========================= -->
     <header class="topbar">
         <div class="topbar-inner">
+
+            <!-- LEFT: Brand / Logo -->
             <div class="brand">
                 <div class="brand-logo">✈</div>
                 <span>SPIRIT</span>
             </div>
 
-            <nav class="main-nav">
+            <!-- MIDDLE: Navigation links -->
+            <nav class="main-nav" aria-label="Main navigation">
                 <a href="/">Book</a>
                 <a href="/trips">My Trips</a>
                 <a href="/checkin">Check-In</a>
                 <a href="/status">Flight Status</a>
             </nav>
+
+            <!-- RIGHT: Cart + Profile icons -->
+            <div class="top-icons">
+
+                <!-- Cart icon -->
+                <a href="/cart" class="icon-cart-link" aria-label="Cart">
+                    <svg class="icon-cart" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.5 13h11l2-8H6"></path>
+                    </svg>
+                </a>
+
+                <!-- Profile icon -->
+                <a href="/profile" class="icon-user-link" aria-label="Profile">
+                    <svg class="icon-user" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                    </svg>
+                </a>
+            </div>
+
         </div>
     </header>
 
+
+    <!-- =========================
+         MAIN PAYMENT PAGE CONTENT
+         ========================= -->
     <main class="container compare-page">
+
+        <!-- Page title -->
         <h1>Payment</h1>
 
+        <!-- Payment form card -->
         <div class="compare-card">
+
+            <!-- Section title -->
             <h2>Payment Details</h2>
+
+            <!-- Placeholder explanation -->
             <p>This placeholder page completes the booking flow for the prototype.</p>
 
+            <!-- Card number input -->
             <label>
                 Card Number
                 <input type="text" placeholder="1234 5678 9012 3456">
             </label>
 
+            <!-- Name on card input -->
             <label>
                 Name on Card
                 <input type="text" placeholder="John Doe">
             </label>
 
-            <a href="/confirmation" class="select-flight-btn">Confirm Booking</a>
+            <!-- Final action button to complete booking -->
+            <a href="/confirmation" class="btn-primary">Confirm Booking</a>
+
         </div>
     </main>
+
 </body>
 </html>

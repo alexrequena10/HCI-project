@@ -3,28 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <title>Compare Flights</title>
+
+    <!-- Link to shared stylesheet -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
+
+    <!-- =========================
+         TOP NAVIGATION BAR
+         ========================= -->
     <header class="topbar">
         <div class="topbar-inner">
 
-            <!-- LEFT: Brand -->
+            <!-- LEFT: Brand / Logo -->
             <div class="brand">
                 <div class="brand-logo">✈</div>
                 <span>SPIRIT</span>
             </div>
 
-            <!-- MIDDLE: Navigation -->
+            <!-- MIDDLE: Navigation links -->
             <nav class="main-nav" aria-label="Main navigation">
-                <a href="/" class="active">Book</a>
+                <a href="/">Book</a>
                 <a href="/trips">My Trips</a>
                 <a href="/checkin">Check-In</a>
                 <a href="/status">Flight Status</a>
             </nav>
 
-            <!-- RIGHT: Icons -->
+            <!-- RIGHT: Cart + Profile icons -->
             <div class="top-icons">
+
+                <!-- Cart icon (currently placeholder link) -->
                 <a href="#" class="icon-cart-link" aria-label="Cart">
                     <svg class="icon-cart" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
                         <circle cx="9" cy="21" r="1"></circle>
@@ -33,6 +41,7 @@
                     </svg>
                 </a>
 
+                <!-- Profile icon -->
                 <a href="/profile" class="icon-user-link" aria-label="Profile">
                     <svg class="icon-user" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
                         <circle cx="12" cy="8" r="4"></circle>
@@ -44,36 +53,58 @@
         </div>
     </header>
 
+
+    <!-- =========================
+         MAIN COMPARE PAGE CONTENT
+         ========================= -->
     <main class="container compare-page">
+
+        <!-- Page title and description -->
         <h1>Compare Flights</h1>
         <p>Review your selected flights side by side.</p>
 
+        <!-- If flights were selected for comparison -->
         {% if flights %}
+
+        <!-- Grid layout for showing multiple flights -->
         <div class="compare-grid">
+
+            <!-- Loop through each selected flight -->
             {% for flight in flights %}
+
+            <!-- Individual flight comparison card -->
             <div class="compare-flight-card">
+
+                <!-- Airline + basic flight info -->
                 <div class="airline-row">
                     <div class="airline-badge">✈</div>
                     <div>
                         <h3>{{ flight.airline }}</h3>
                         <p>{{ flight.flightNumber }} · {{ flight.aircraft }}</p>
                     </div>
+
+                    <!-- Tag showing stops (nonstop, 1 stop, etc.) -->
                     <span class="tag">{{ flight.stopsLabel }}</span>
                 </div>
 
+                <!-- Departure and arrival time comparison -->
                 <div class="compare-times">
+
+                    <!-- Departure info -->
                     <div>
                         <div class="time">{{ flight.departureTime }}</div>
                         <div class="airport">{{ flight.departureAirport }}</div>
                         <div class="city">{{ flight.departureCity }}</div>
                     </div>
 
+                    <!-- Flight path (duration + stops) -->
                     <div class="flight-path">
                         <div class="duration">{{ flight.duration }}</div>
                         <div class="line"></div>
                         <div class="direct">{{ flight.stopsLabel }}</div>
                     </div>
 
+                    <!-- Arrival info -->
                     <div>
                         <div class="time">{{ flight.arrivalTime }}</div>
                         <div class="airport">{{ flight.arrivalAirport }}</div>
@@ -81,34 +112,84 @@
                     </div>
                 </div>
 
-                <div class="compare-fares">
-                    <div class="fare-box selected-fare">
-                        <div class="fare-label">BARE FARE</div>
-                        <div class="fare-price">${{ flight.totalPrice }}</div>
-                        <div class="fare-extra">Personal item only</div>
-                    </div>
-
-                    <div class="fare-box">
-                        <div class="fare-label">STANDARD</div>
-                        <div class="fare-price">${{ flight.standardPrice }}</div>
-                        <div class="fare-extra">Carry-on + seat included</div>
-                    </div>
+                <!-- =========================
+                     FARE OPTIONS (CLICKABLE)
+                     ========================= -->
+                <!-- Bare fare (default selected) -->
+                <div class="fare-box selected-fare" data-price="{{ flight.totalPrice }}" data-fare="bare">
+                    <div class="fare-label">BARE FARE</div>
+                    <div class="fare-price">${{ flight.totalPrice }}</div>
+                    <div class="fare-extra">Personal item only</div>
                 </div>
 
-                <a href="/cart?flight={{ flight.flightNumber }}" class="select-flight-btn">
-                    Select This Flight
+                <!-- Standard fare -->
+                <div class="fare-box" data-price="{{ flight.standardPrice }}" data-fare="standard">
+                    <div class="fare-label">STANDARD</div>
+                    <div class="fare-price">${{ flight.standardPrice }}</div>
+                    <div class="fare-extra">Carry-on + seat included</div>
+                </div>
+
+                <!-- Button to send selected flight to cart -->
+                <a href="/add-to-cart?flight={{ flight.flightNumber }}&fare=bare"
+                   class="btn-primary select-flight-link">
+                    Select Flight
                 </a>
+
             </div>
+
             {% endfor %}
         </div>
+
         {% else %}
+
+        <!-- If no flights were selected for comparison -->
         <div class="compare-empty">
             <h2>No flights selected</h2>
             <p>Go back to the booking page and select up to 3 flights to compare.</p>
         </div>
+
         {% endif %}
 
-        <a href="/" class="back-link">Back to flights</a>
+        <!-- Navigation back to booking page -->
+        <a href="/" class="btn-secondary">Back to flights</a>
     </main>
+
+
+    <!-- =========================
+         JAVASCRIPT INTERACTIONS
+         ========================= -->
+    <script>
+
+        // Loop through each flight card
+        document.querySelectorAll(".compare-flight-card").forEach(card => {
+
+            const fareBoxes = card.querySelectorAll(".fare-box"); // both fare options
+            const selectBtn = card.querySelector(".select-flight-link"); // select button
+
+            // Add click behavior to each fare option
+            fareBoxes.forEach(box => {
+                box.addEventListener("click", () => {
+
+                    // Remove highlight from all fare options
+                    fareBoxes.forEach(b => b.classList.remove("selected-fare"));
+
+                    // Highlight the clicked fare option
+                    box.classList.add("selected-fare");
+
+                    // Get selected fare type (bare or standard)
+                    const fareType = box.getAttribute("data-fare");
+
+                    // Update the URL for the Select Flight button
+                    const url = new URL(selectBtn.href, window.location.origin);
+                    url.searchParams.set("fare", fareType);
+
+                    // Apply updated URL
+                    selectBtn.href = url.toString();
+                });
+            });
+        });
+
+    </script>
+
 </body>
 </html>

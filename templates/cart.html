@@ -3,19 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <title>Your Cart</title>
+
+    <!-- Link to main stylesheet for consistent styling -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
+
+    <!-- =========================
+         TOP NAVIGATION BAR
+         ========================= -->
     <header class="topbar">
         <div class="topbar-inner">
 
-            <!-- LEFT: Brand -->
+            <!-- LEFT: Brand / Logo -->
             <div class="brand">
                 <div class="brand-logo">✈</div>
                 <span>SPIRIT</span>
             </div>
 
-            <!-- MIDDLE: Navigation -->
+            <!-- MIDDLE: Main navigation links -->
             <nav class="main-nav" aria-label="Main navigation">
                 <a href="/">Book</a>
                 <a href="/trips">My Trips</a>
@@ -23,8 +29,10 @@
                 <a href="/status">Flight Status</a>
             </nav>
 
-            <!-- RIGHT: Icons -->
+            <!-- RIGHT: Cart + Profile icons -->
             <div class="top-icons">
+
+                <!-- Cart icon (links to this page) -->
                 <a href="/cart" class="icon-cart-link" aria-label="Cart">
                     <svg class="icon-cart" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
                         <circle cx="9" cy="21" r="1"></circle>
@@ -33,6 +41,7 @@
                     </svg>
                 </a>
 
+                <!-- Profile icon -->
                 <a href="/profile" class="icon-user-link" aria-label="Profile">
                     <svg class="icon-user" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
                         <circle cx="12" cy="8" r="4"></circle>
@@ -44,48 +53,75 @@
         </div>
     </header>
 
+
+    <!-- =========================
+         MAIN CART CONTENT
+         ========================= -->
     <main class="container">
         <h1>Your Cart</h1>
 
+        <!-- If a flight has been added to the cart -->
         {% if flight %}
+
+        <!-- Card displaying selected flight details -->
         <div class="compare-card">
+
+            <!-- Airline + basic info -->
             <h2>{{ flight.airline }}</h2>
             <p><strong>Flight:</strong> {{ flight.flightNumber }}</p>
             <p><strong>Route:</strong> {{ flight.departureAirport }} → {{ flight.arrivalAirport }}</p>
             <p><strong>Departure:</strong> {{ flight.departureTime }}</p>
             <p><strong>Arrival:</strong> {{ flight.arrivalTime }}</p>
+
+            <!-- Selected fare type (Bare / Standard) -->
             <p><strong>Fare:</strong> {{ flight.selectedFare }}</p>
+
+            <!-- Final calculated price -->
             <p><strong>Total Price:</strong> ${{ flight.selectedPrice }}</p>
 
+            <!-- Action buttons -->
             <div class="profile-actions">
-    <a href="/payment" class="select-flight-btn">Proceed to Payment</a>
-    <a href="/clear-cart" class="btn-secondary">Remove Flight</a>
-</div>
-        {% else %}
-        <div class="empty-cart-card">
-    <div class="empty-cart-icon">
-    <svg viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
-        <circle cx="9" cy="21" r="1"></circle>
-        <circle cx="20" cy="21" r="1"></circle>
-        <path d="M1 1h4l2.5 13h11l2-8H6"></path>
-    </svg>
-</div>
 
-    <h2>Your cart is empty</h2>
-    <p>You haven’t selected a flight yet. Go back to booking to choose a flight and continue.</p>
+                <!-- Continue flow to payment page -->
+                <a href="/payment" class="btn-primary">Proceed to Payment</a>
 
-    <div class="empty-cart-actions">
-        <a href="/" class="btn-primary">Search Flights</a>
-        <a href="/profile" class="btn-secondary">View Profile</a>
-    </div>
+                <!-- Remove flight from cart -->
+                <a href="/clear-cart" class="btn-secondary">Remove Flight</a>
+            </div>
 
-    <div class="empty-cart-help">
-        <p><strong>Tip:</strong> You can compare up to 3 flights before choosing one.</p>
-    </div>
-</div>
-        {% endif %}
+            <!-- If no flight is in the cart -->
+            {% else %}
 
-    
+            <!-- Empty cart UI -->
+            <div class="empty-cart-card">
+
+                <!-- Cart icon illustration -->
+                <div class="empty-cart-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.5 13h11l2-8H6"></path>
+                    </svg>
+                </div>
+
+                <!-- Empty state message -->
+                <h2>Your cart is empty</h2>
+                <p>You haven’t selected a flight yet. Go back to booking to choose a flight and continue.</p>
+
+                <!-- Navigation options -->
+                <div class="empty-cart-actions">
+                    <a href="/" class="btn-primary">Search Flights</a>
+                    <a href="/profile" class="btn-secondary">View Profile</a>
+                </div>
+
+                <!-- Helpful tip -->
+                <div class="empty-cart-help">
+                    <p><strong>Tip:</strong> You can compare up to 3 flights before choosing one.</p>
+                </div>
+            </div>
+
+            {% endif %}
+
     </main>
 </body>
 </html>
