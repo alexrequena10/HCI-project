@@ -44,46 +44,69 @@
     </header>
 
     <main class="container compare-page">
-        <h1>Profile</h1>
+    <h1>Profile</h1>
 
-        {% if user %}
-        <div class="profile-container">
-            <div class="profile-card">
-                <h2>Welcome back</h2>
+    {% if user %}
+    <div class="profile-container">
+        <div class="profile-card">
+            <h2>Welcome back</h2>
 
-                <div class="profile-info">
-                    <p><strong>Email:</strong> {{ user.email }}</p>
-                </div>
+            <div class="profile-info">
+                <p><strong>Email:</strong> {{ user.email }}</p>
+            </div>
 
-                <div class="profile-section">
-                    <h3>Recent Searches</h3>
-                    <ul>
-                        <li>LAX → JFK</li>
-                        <li>Mar 15 - Mar 22, 2026</li>
-                        <li>1 Passenger</li>
-                    </ul>
-                </div>
+            <div class="profile-section">
+                <h3>Recent Search</h3>
 
-                <div class="profile-actions">
-                    <a href="/" class="btn-secondary">Back to Booking</a>
-                    <a href="/logout" class="btn-primary">Log Out</a>
+                <div class="recent-search-card">
+                    <strong>LAX → JFK</strong>
+                    <p>Mar 15 - Mar 22, 2026 · 1 Passenger</p>
+                    <a href="/" class="btn-secondary">Search Again</a>
                 </div>
             </div>
-        </div>
-        {% else %}
-        <div class="profile-container">
-            <div class="profile-card">
-                <h2>Not Signed In</h2>
-                <p>Please log in or create an account to view your profile.</p>
+
+            <div class="profile-section">
+                <h3>Account</h3>
 
                 <div class="profile-actions">
-                    <a href="/login" class="btn-primary">Log In</a>
-                    <a href="/signup" class="btn-secondary">Create Account</a>
+                    <a href="#" class="btn-secondary">Edit Profile</a>
+                    <a href="#" class="btn-secondary">Manage Travelers</a>
                 </div>
             </div>
+
+            <div class="profile-actions">
+                <a href="/" class="btn-primary">Back to Booking</a>
+                <a href="/logout" class="btn-secondary">Log Out</a>
+            </div>
         </div>
-        {% endif %}
-    </main>
+    </div>
+
+    {% else %}
+    <div class="profile-container">
+        <div class="profile-card">
+            <h2>Not Signed In</h2>
+            <p>Please log in or create an account to view your profile.</p>
+
+            <div class="profile-actions">
+                <a href="/login" class="btn-primary">Log In</a>
+                <a href="/signup" class="btn-secondary">Create Account</a>
+                <a href="/" class="btn-secondary">Continue as Guest</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="signin-prompt">
+        <h2>Sign in to manage your trip</h2>
+        <p>Log in to view saved trips, passenger details, and faster checkout options.</p>
+
+        <div class="benefit-list">
+            <p>✓ Save traveler information</p>
+            <p>✓ View upcoming trips</p>
+            <p>✓ Check out faster next time</p>
+        </div>
+    </div>
+    {% endif %}
+</main>
 
 </body>
-</html>
+</html> 

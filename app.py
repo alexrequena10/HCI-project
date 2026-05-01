@@ -165,14 +165,30 @@ def signup():
 
     return render_template("signup.html")
 
-@app.route("/cart")
-def cart():
+@app.route("/add-to-cart")
+def add_to_cart():
     flight_number = request.args.get("flight")
     fare_type = request.args.get("fare", "bare")
+
+    session["cart"] = {
+        "flight_number": flight_number,
+        "fare_type": fare_type
+    }
+
+    return redirect(url_for("cart"))
+
+@app.route("/cart")
+def cart():
+    cart_data = session.get("cart")
+
     selected_flight = None
 
-    if flight_number:
+    if cart_data:
+        flight_number = cart_data.get("flight_number")
+        fare_type = cart_data.get("fare_type", "bare")
+
         flights = [enrich_flight(flight) for flight in load_flights()]
+
         selected_flight = next(
             (f for f in flights if f["flightNumber"] == flight_number),
             None
@@ -199,7 +215,6 @@ def logout():
     session.pop("user", None)
     return redirect(url_for("booking_page"))
 
-
 @app.route("/trips")
 def trips():
     return render_template("trips.html")
@@ -216,6 +231,32 @@ def status():
 def home():
     return render_template("home.html")
 
+@app.route("/payment")
+def payment():
+    cart_data = session.get("cart")
+
+    if not cart_data:
+        return redirect(url_for("cart"))
+
+    return render_template("payment.html")
+
+
+@app.route("/confirmation")
+def confirmation():
+    cart_data = session.get("cart")
+
+    if not cart_data:
+        return redirect(url_for("booking_page"))
+
+    session.pop("cart", None)
+
+    return render_template("confirmation.html")
+
+
+@app.route("/clear-cart")
+def clear_cart():
+    session.pop("cart", None)
+    return redirect(url_for("cart"))
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -57,17 +57,35 @@
             <p><strong>Fare:</strong> {{ flight.selectedFare }}</p>
             <p><strong>Total Price:</strong> ${{ flight.selectedPrice }}</p>
 
-            <button class="select-flight-btn">Proceed to Payment</button>
-        </div>
+            <div class="profile-actions">
+    <a href="/payment" class="select-flight-btn">Proceed to Payment</a>
+    <a href="/clear-cart" class="btn-secondary">Remove Flight</a>
+</div>
         {% else %}
-        <div class="compare-card">
-            <h2>No Flight in Cart</h2>
-            <p>Select a flight to add it to your cart.</p>
-        </div>
+        <div class="empty-cart-card">
+    <div class="empty-cart-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.5 13h11l2-8H6"></path>
+    </svg>
+</div>
+
+    <h2>Your cart is empty</h2>
+    <p>You haven’t selected a flight yet. Go back to booking to choose a flight and continue.</p>
+
+    <div class="empty-cart-actions">
+        <a href="/" class="btn-primary">Search Flights</a>
+        <a href="/profile" class="btn-secondary">View Profile</a>
+    </div>
+
+    <div class="empty-cart-help">
+        <p><strong>Tip:</strong> You can compare up to 3 flights before choosing one.</p>
+    </div>
+</div>
         {% endif %}
 
-        <a href="/" class="back-link">Back to Booking</a>
+    
     </main>
-
 </body>
 </html>

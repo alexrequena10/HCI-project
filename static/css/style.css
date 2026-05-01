@@ -12,6 +12,57 @@ body {
     color: #1c2333;
 }
 
+.empty-cart-card {
+    max-width: 620px;
+    margin: 32px auto;
+    background: #ffffff;
+    border: 1px solid #d9dee6;
+    border-radius: 16px;
+    padding: 36px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.empty-cart-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    background: #fff0a6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-cart-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: #111111;
+}
+
+.empty-cart-card h2 {
+    margin-bottom: 8px;
+}
+
+.empty-cart-card p {
+    color: #5c6475;
+}
+
+.empty-cart-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.empty-cart-help {
+    margin-top: 24px;
+    background: #f5f6f8;
+    border-radius: 10px;
+    padding: 12px;
+}
+
 .container {
     max-width: 1150px;
     margin: 0 auto;
@@ -33,6 +84,14 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.empty-cart-icon {
+    transition: transform 0.2s ease;
+}
+
+.empty-cart-icon:hover {
+    transform: scale(1.05);
 }
 
 .brand {
@@ -463,11 +522,6 @@ body {
     font-weight: 700;
 }
 
-.tag-highlight {
-    background: #fff4bf;
-    color: #6b5200;
-}
-
 .flight-times {
     display: grid;
     grid-template-columns: 140px 1fr 140px;
@@ -563,15 +617,6 @@ body {
     border-top: none;
 }
 
-.included {
-    color: #1d7f39;
-    font-weight: 600;
-}
-
-.not-included {
-    color: #9aa3b2;
-}
-
 .details-toggle {
     margin-top: 16px;
 }
@@ -635,6 +680,29 @@ body {
     text-align: right;
     color: #6b7280;
     font-size: 0.95rem;
+}
+
+.compare-bar[hidden] {
+    display: none;
+}
+
+.included {
+    color: #1d7f39;
+    font-weight: 700;
+}
+
+.not-included {
+    color: #9aa3b2;
+}
+
+.selected-fare {
+    border: 2px solid #ffc700;
+    background: #fff7d1;
+}
+
+.tag {
+    background: #d8f5dc;
+    color: #1d7f39;
 }
 
 .compare-bar {
@@ -771,6 +839,41 @@ body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
+.recent-search-card {
+    background: #f5f6f8;
+    border: 1px solid #d9dee6;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 10px;
+}
+
+.recent-search-card p {
+    color: #5c6475;
+    margin: 8px 0 14px;
+}
+.compare-card label {
+    display: block;
+    margin: 14px 0;
+    font-weight: 700;
+}
+
+.compare-card input {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px;
+    border: 1px solid #cfd6df;
+    border-radius: 8px;
+}
+
+a:focus,
+button:focus,
+input:focus,
+select:focus {
+    outline: 3px solid #ffc700;
+    outline-offset: 2px;
+}
+
     .profile-card h2 {
         margin-top: 0;
     }
@@ -795,6 +898,28 @@ body {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
+}
+
+.signin-prompt {
+    max-width: 420px;
+    margin: 60px auto;   /* centers horizontally */
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #d9dee6;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.benefit-list {
+    margin: 16px 0;
+    text-align: left; /* keeps bullets readable */
+}
+
+.signin-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px 0;
 }
 
 /* ==============================
